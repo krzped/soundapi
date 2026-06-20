@@ -1,12 +1,14 @@
 FROM python:3.12-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg libsndfile1 \
+    && apt-get install -y --no-install-recommends ffmpeg libsndfile1 build-essential \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir "cython" "setuptools" "numpy>=1.26,<2.0" && \
+    pip install --no-cache-dir --no-build-isolation madmom && \
+    pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 

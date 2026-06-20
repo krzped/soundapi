@@ -15,6 +15,7 @@ services:
     build: .
     env_file: .env
     volumes:
+      - ./app:/app/app
       - soundapi_tmp:/tmp/soundapi
     command: celery -A app.celery_app worker --loglevel=info --concurrency=1
     depends_on:

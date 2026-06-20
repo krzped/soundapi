@@ -5,9 +5,13 @@ sqlalchemy>=2.0
 alembic>=1.13
 aiomysql>=0.2
 pymysql>=1.1
+cryptography>=42.0
+python-multipart>=0.0.9
 aiosqlite>=0.20
-essentia>=2.1b6
-numpy>=1.26
-yt-dlp>=2025.1.15
+essentia>=2.1b5
+numpy>=1.26,<2.0
+setuptools
+madmom
+yt-dlp
 celery>=5.4
 redis>=5.2

@@ -1,5 +1,6 @@
 import json
 import os
+import traceback
 
 from app.celery_app import celery_app
 from app.db import get_sync_session
@@ -40,7 +41,7 @@ def run_analysis_job(
         with get_sync_session() as db:
             job = db.get(AnalysisJob, job_id)
             job.status = "failed"
-            job.error = str(exc)
+            job.error = f"{type(exc).__name__}: {exc}\n{traceback.format_exc()}"
             db.commit()
     else:
         with get_sync_session() as db:

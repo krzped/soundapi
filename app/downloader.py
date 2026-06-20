@@ -19,8 +19,18 @@ def download_audio(url: str, output_path: str) -> str:
             "key": "FFmpegExtractAudio",
             "preferredcodec": "wav",
         }],
+        "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
+        # YouTube requires authenticated clients — TV and mweb bypass cookie checks
+        "extractor_args": {"youtube": {"player_client": ["tv", "mweb"]}},
+        "http_headers": {
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/125.0.0.0 Safari/537.36"
+            ),
+        },
     }
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:

@@ -11,3 +11,6 @@ dist/
 build/
 soundapi.db
 .venv/
+scripts/user.sql
+not-for-git/
+sample*.json

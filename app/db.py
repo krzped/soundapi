@@ -15,7 +15,7 @@ async_session_factory = async_sessionmaker(engine, expire_on_commit=False)
 
 # sync engine — używany wyłącznie przez skrypty CLI (np. create_client.py)
 _sync_url = DATABASE_URL.replace("+aiomysql", "+pymysql").replace("+aiosqlite", "")
-_sync_engine = create_engine(_sync_url)
+_sync_engine = create_engine(_sync_url, pool_pre_ping=True, pool_recycle=1800)
 _sync_session_factory = sessionmaker(_sync_engine)
 
 

@@ -1,5 +1,6 @@
 from datetime import datetime
-from sqlalchemy import String, Integer, Boolean, Text, DateTime, ForeignKey, Index
+from sqlalchemy import String, Integer, Boolean, DateTime, ForeignKey, Index
+from sqlalchemy.dialects.mysql import LONGTEXT as Text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
