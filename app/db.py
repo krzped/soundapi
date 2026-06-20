@@ -4,7 +4,7 @@ from sqlalchemy.orm import sessionmaker, Session
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession
 
 DATABASE_URL = os.environ["DATABASE_URL"]
-# dev i prod: mysql+aiomysql://user:pass@<zewnętrzny-host>:3306/soundapi?charset=utf8mb4
+# dev i prod: mysql+aiomysql://user:pass@<zewnętrzny-host>:3306/db_soundapi?charset=utf8mb4
 
 engine = create_async_engine(
     DATABASE_URL,
