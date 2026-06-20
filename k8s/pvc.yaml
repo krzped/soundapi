@@ -1,0 +1,15 @@
+# Wymaga microk8s NFS addon: microk8s enable nfs
+# NFS tworzy StorageClass "nfs" z accessMode ReadWriteMany — współdzielony przez
+# pody API i pody workera, dzięki czemu pliki uploadów są widoczne dla workera.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: soundapi-tmp
+  namespace: soundapi
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: nfs
+  resources:
+    requests:
+      storage: 10Gi

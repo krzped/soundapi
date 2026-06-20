@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: soundapi
+  namespace: soundapi
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: soundapi
+  template:
+    metadata:
+      labels:
+        app: soundapi
+    spec:
+      containers:
+        - name: soundapi
+          image: registry/soundapi:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: soundapi-config
+            - secretRef:
+                name: soundapi-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"   # Essentia + numpy trzymają duże bufory audio w RAM
+          volumeMounts:
+            - name: tmp-storage
+              mountPath: /tmp/soundapi
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      volumes:
+        - name: tmp-storage
+          persistentVolumeClaim:
+            claimName: soundapi-tmp   # współdzielony z podami workera (RWX via NFS)

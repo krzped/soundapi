@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: soundapi-config
+  namespace: soundapi
+data:
+  SOUNDAPI_TEMP_DIR: /tmp/soundapi
+  SOUNDAPI_MAX_UPLOAD_MB: "50"

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: soundapi
+  namespace: soundapi
+spec:
+  type: NodePort
+  selector:
+    app: soundapi
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30800   # stały port na wszystkich węzłach → HAProxy
+
+# HAProxy backend (fragment haproxy.cfg):
+#
+#   backend soundapi
+#       balance roundrobin
+#       option httpchk GET /health
+#       server node1 <NODE1_IP>:30800 check
+#       server node2 <NODE2_IP>:30800 check
+#       server node3 <NODE3_IP>:30800 check

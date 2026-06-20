@@ -1,0 +1,29 @@
+services:
+  soundapi:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - ./app:/app/app
+      - soundapi_tmp:/tmp/soundapi
+    command: >
+      sh -c "alembic upgrade head &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+  worker:
+    build: .
+    env_file: .env
+    volumes:
+      - soundapi_tmp:/tmp/soundapi
+    command: celery -A app.celery_app worker --loglevel=info --concurrency=1
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  soundapi_tmp:
